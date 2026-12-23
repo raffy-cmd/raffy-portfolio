@@ -1,23 +1,21 @@
-const menuBtn = document.getElementById("menu-btn");
-const mobileMenu = document.getElementById("mobile-menu");
+document.addEventListener("DOMContentLoaded", function () {
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
 
-menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.toggle("hidden");
-});
+    if (!menuBtn || !mobileMenu) return;
 
-document.querySelectorAll("#mobile-menu a").forEach(link => {
-    link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
+    menuBtn.addEventListener("click", function () {
+        mobileMenu.classList.toggle("hidden");
+
+        const isOpen = !mobileMenu.classList.contains("hidden");
+
+        menuBtn.setAttribute("aria-expanded", isOpen);
     });
-});
 
-
-document.querySelectorAll('.skill-bar').forEach(bar => {
-    const width = bar.dataset.width;
-    bar.style.width = '0';
-
-    setTimeout(() => {
-        bar.style.width = width;
-        bar.style.transition = 'width 1.5s ease';
-    }, 300);
+    mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", function () {
+            mobileMenu.classList.add("hidden");
+            menuBtn.setAttribute("aria-expanded", "false");
+        });
+    });
 });
