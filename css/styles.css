@@ -1,9 +1,225 @@
-html {
-    scroll-behavior: smooth;
+:root {
+    color-scheme: dark;
+    --brown-bg: #17100c;
+    --brown-surface: #241811;
+    --brown-raised: #302117;
+    --brown-track: #594231;
+    --brown-border: #59402f;
+    --brown-text: #f5eee7;
+    --brown-muted: #c9b7a6;
+    --brown-accent: #c58b57;
+    --brown-accent-light: #e2b783;
+    --brown-accent-dark: #98633b;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--brown-bg);
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    color: var(--brown-text);
+}
+
+/* Let the fixed background created in vfx.js show through the page sections. */
+#home,
+#about,
+#skills,
+#projects,
+#resume,
+#contact {
+    background-color: transparent !important;
+}
+
+/* Brown surfaces for cards, navigation and content panels. */
+.bg-slate-900 {
+    background-color: var(--brown-surface) !important;
+}
+
+.bg-slate-900\/90 {
+    background-color: rgb(36 24 17 / 88%) !important;
+}
+
+.bg-slate-800 {
+    background-color: var(--brown-raised) !important;
+}
+
+.bg-slate-700 {
+    background-color: var(--brown-track) !important;
+}
+
+.border-slate-800,
+.border-slate-700 {
+    border-color: var(--brown-border) !important;
+}
+
+.text-slate-400 {
+    color: var(--brown-muted) !important;
+}
+
+/* Convert the existing sky-blue interface accents to caramel. */
+.bg-sky-500 {
+    background-color: var(--brown-accent) !important;
+}
+
+.hover\:bg-sky-600:hover {
+    background-color: var(--brown-accent-dark) !important;
+}
+
+.text-sky-400,
+.text-sky-500 {
+    color: var(--brown-accent-light) !important;
+}
+
+.hover\:text-sky-300:hover,
+.hover\:text-sky-400:hover {
+    color: var(--brown-accent-light) !important;
+}
+
+.border-sky-500,
+.hover\:border-sky-500:hover {
+    border-color: var(--brown-accent) !important;
+}
+
+.hover\:shadow-sky-500\/20:hover,
+.hover\:shadow-sky-500\/40:hover {
+    --tw-shadow-color: rgb(197 139 87 / 25%) !important;
+    box-shadow: 0 12px 28px rgb(197 139 87 / 18%) !important;
+}
+
+/* A consistent caramel gradient for your logo and highlighted name. */
 .gradient-text {
-    background: linear-gradient(to right, #38bdf8, #8b5cf6);
+    background: linear-gradient(110deg, #f0c99e 0%, #c58b57 48%, #98633b 100%);
     -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
+}
+
+/* Skill progress tracks and fills. Keep original technology icon colors. */
+#skills .grid > div .w-full.bg-slate-700 {
+    background-color: var(--brown-track) !important;
+}
+
+#skills .grid > div .h-2 > div {
+    background: linear-gradient(90deg, #98633b, #e2b783) !important;
+}
+
+/* Keep the hero profile image stationary. */
+#home img {
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Inputs and focus states. */
+#contact input,
+#contact textarea {
+    color: var(--brown-text);
+    border-color: var(--brown-border) !important;
+    background-color: var(--brown-surface) !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+    color: #a9917d;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+    border-color: var(--brown-accent) !important;
+    box-shadow: 0 0 0 3px rgb(197 139 87 / 18%);
+    outline: none;
+}
+
+/* Popup styling. */
+#popup-box {
+    background-color: var(--brown-surface) !important;
+    border-color: var(--brown-border) !important;
+}
+
+/* Warm selection and scrollbar details. */
+::selection {
+    color: #1b120c;
+    background: #e2b783;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--brown-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #735137;
+    border: 2px solid var(--brown-bg);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brown-accent);
+}
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Navigation: no underline; each link gets its own brown hover shade. */
+nav ul li a {
+    color: #d8c4b2;
+    text-decoration: none !important;
+    background: none !important;
+    background-image: none !important;
+    transition: color 220ms ease;
+}
+
+nav ul li a:hover {
+    background: none !important;
+    background-image: none !important;
+}
+
+nav ul li:nth-child(1) a:hover { color: #edc99f !important; }
+nav ul li:nth-child(2) a:hover { color: #d9a875 !important; }
+nav ul li:nth-child(3) a:hover { color: #c58b57 !important; }
+nav ul li:nth-child(4) a:hover { color: #e8b985 !important; }
+nav ul li:nth-child(5) a:hover { color: #bd895d !important; }
+nav ul li:nth-child(6) a:hover { color: #f0d2ad !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Allow the original background image to show */
+#about,
+#projects,
+#resume,
+#skills,
+#contact {
+    background-color: transparent !important;
+}
+
+/* Keep individual cards brown */
+#skills .grid > div,
+#projects .grid > div,
+#resume .bg-slate-900,
+#resume .bg-slate-800 {
+    background-color: var(--brown-surface) !important;
 }
