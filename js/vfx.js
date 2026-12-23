@@ -1,7 +1,7 @@
 (() => {
     // ===== Settings =====
     const BACKGROUND = 'assets/images/browntree_bg.jpg';
-    const TINT = 0.55; // Lower value = more visible background image
+    const TINT = 0.65; // Lower value = more visible background image
 
     const cards = '#skills .grid > div, #projects .grid > div';
     const buttons = '#home a, #submitBtn, #popup-close, #resume a';
