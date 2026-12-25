@@ -223,3 +223,59 @@ nav ul li:nth-child(6) a:hover { color: #f0d2ad !important; }
 #resume .bg-slate-800 {
     background-color: var(--brown-surface) !important;
 }
+/* Experience: role first, then company; date on the right */
+.xp-list { position: relative; padding-left: 1.25rem; }
+.xp { position: relative; }
+.xp + .xp { margin-top: 1.75rem !important; }
+.xp::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.25rem - 5px);
+    top: .4rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--brown-surface);
+    border: 2px solid var(--brown-accent);
+    z-index: 1;
+    transition: background-color .3s, box-shadow .3s;
+}
+.xp.on::before {
+    background: var(--brown-accent-light);
+    box-shadow: 0 0 0 4px rgb(197 139 87 / 25%);
+}
+.xp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .15rem 1rem;
+}
+.xp-role { color: var(--brown-text); font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.xp-date { color: var(--brown-muted); font-size: .8rem; white-space: nowrap; }
+.xp-company { color: var(--brown-accent-light); font-size: .95rem; font-weight: 600; margin: .1rem 0 .4rem; }
+
+/* Thicker border on the hero Contact Me button */
+.hero-contact { border-width: 3px !important; border-style: solid; border-color: var(--brown-accent-light) !important; }
+
+/* Project tech tags */
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.tags li {
+    padding: .2rem .7rem;
+    border: 1px solid var(--brown-border);
+    border-radius: 999px;
+    background: var(--brown-surface);
+    color: var(--brown-accent-light);
+    font-size: .8rem;
+}
+
+/* Skill icons hop when their card is hovered */
+#skills .grid > div > i { display: inline-block; transform-origin: bottom; }
+#skills .grid > div:hover > i { animation: icon-bounce .7s ease; }
+
+@keyframes icon-bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-12px) scale(1.15); }
+    60% { transform: translateY(0) scale(1.08, .92); }
+    80% { transform: translateY(-4px) scale(1.04); }
+}
