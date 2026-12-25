@@ -123,6 +123,17 @@
             scale: .94;
         }
 
+        /* Skill bars fill when their card scrolls into view */
+        #skills .reveal .h-2 > div {
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.4s cubic-bezier(.2, .7, .2, 1) .3s;
+        }
+
+        #skills .reveal.in .h-2 > div {
+            transform: scaleX(1);
+        }
+
         .reveal {
             opacity: 0;
             translate: 0 20px;
@@ -393,7 +404,7 @@ if (mouseDevice) {
         `;
     };
 
-    document.querySelectorAll(cards).forEach(card => {
+    document.querySelectorAll('#projects .grid > div').forEach(card => {
 
         card.addEventListener('pointermove', e => {
             tilt(card, 14, e);
@@ -478,6 +489,9 @@ if (mouseDevice) {
 
     if (vine) {
         const grow = () => {
+            vine.querySelectorAll('.xp').forEach(x =>
+                x.classList.toggle('on', x.getBoundingClientRect().top < innerHeight * .75));
+
             const r = vine.getBoundingClientRect();
 
             vine.style.setProperty(
